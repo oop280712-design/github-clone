@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A GitHub-inspired repository page with local folder upload."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>octocat / hello-world · GitHub</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="icon-button mobile-menu" aria-label="Open navigation">☰</button>
+      <a class="github-mark" href="#" aria-label="GitHub home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.14 3.08-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.3-2.62 5.24-5.12 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"
+          />
+        </svg>
+      </a>
+      <button class="repo-switcher">☰ <span>octocat</span> / <strong>hello-world</strong></button>
+      <nav class="global-nav" aria-label="Global navigation">
+        <a href="#">Pull requests</a>
+        <a href="#">Issues</a>
+        <a href="#">Codespaces</a>
+        <a href="#">Marketplace</a>
+        <a href="#">Explore</a>
+      </nav>
+      <div class="top-actions">
+        <button class="search-button"><span>⌕</span> Search or jump to... <kbd>/</kbd></button>
+        <button class="icon-button" aria-label="Create new">＋</button>
+        <button class="icon-button" aria-label="Issues">◉</button>
+        <button class="icon-button" aria-label="Inbox">▣</button>
+        <div class="avatar" aria-label="User avatar">O</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="repo-heading">
+        <div class="owner-avatar">O</div>
+        <div class="repo-title"><a href="#">octocat</a><span>/</span><a class="repo-name" href="#">hello-world</a><span class="visibility">Public</span></div>
+        <div class="heading-spacer"></div>
+        <button class="subtle-button">♡ <span>Unwatch</span> <b>1</b></button>
+        <button class="subtle-button">⑂ <span>Fork</span> <b>0</b></button>
+        <button class="subtle-button star-button" id="star-button">☆ <span>Star</span> <b id="star-count">0</b></button>
+      </section>
+
+      <nav class="repo-tabs" aria-label="Repository">
+        <a class="active" href="#"><span>▤</span> Code</a>
+        <a href="#"><span>◉</span> Issues <b>1</b></a>
+        <a href="#"><span>⑂</span> Pull requests</a>
+        <a href="#"><span>▧</span> Actions</a>
+        <a href="#"><span>▣</span> Projects</a>
+        <a href="#"><span>▤</span> Wiki</a>
+        <a href="#"><span>◷</span> Security</a>
+        <a href="#"><span>⚙</span> Insights</a>
+      </nav>
+
+      <section class="repo-content">
+        <div class="branch-toolbar">
+          <button class="branch-button">⑂ <strong>main</strong> <span>⌄</span></button>
+          <div class="branch-links"><a href="#">⑂ <strong>1</strong> branch</a><a href="#">◉ <strong>0</strong> tags</a></div>
+          <div class="toolbar-spacer"></div>
+          <button class="subtle-button go-to-file">Go to file <kbd>t</kbd></button>
+          <button class="subtle-button add-file" id="add-file-button">＋ <span>Add file</span>⌄</button>
+          <button class="green-button" id="code-button">Code <span>⌄</span></button>
+        </div>
+
+        <div class="upload-banner" id="upload-banner" hidden>
+          <div class="upload-banner-icon">✓</div>
+          <div><strong id="upload-message">Folder ready to upload</strong><p id="upload-detail"></p></div>
+          <button class="green-button" id="commit-button">Commit changes</button>
+          <button class="icon-button dismiss-button" id="dismiss-upload" aria-label="Cancel upload">×</button>
+        </div>
+
+        <div class="file-panel">
+          <div class="latest-commit">
+            <div class="commit-avatar">O</div>
+            <strong>octocat</strong>
+            <span id="commit-summary">Initial commit</span>
+            <div class="commit-spacer"></div>
+            <a href="#" class="commit-hash" id="commit-hash">7b4e2f1</a>
+            <span>·</span><span id="commit-time">now</span>
+            <a href="#" class="commit-history">◷ <strong id="commit-count">1</strong> commit</a>
+          </div>
+          <div class="file-list" id="file-list" aria-live="polite"></div>
+        </div>
+
+        <article class="readme-panel">
+          <div class="readme-heading"><span>▤</span><strong>README.md</strong><button class="icon-button" aria-label="Edit README">✎</button></div>
+          <div class="readme-body">
+            <h1>hello-world</h1>
+            <p>Hello, world! This is your repository.</p>
+            <hr />
+            <h2>Getting started</h2>
+            <p>Use this space to share what your project does and how to get started.</p>
+          </div>
+        </article>
+        <p class="local-note">Folder uploads in this demo are previewed locally in your browser and are not sent to GitHub.</p>
+      </section>
+    </main>
+
+    <input id="folder-input" type="file" webkitdirectory directory multiple hidden />
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer><span>© 2025 GitHub, Inc.</span><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Security</a><a href="#">Status</a><a href="#">Docs</a><a href="#">Contact</a><a href="#">Manage cookies</a></footer>
+  </body>
+</html>
